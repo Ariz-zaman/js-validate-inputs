@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Validation</title>
+  <style>
+    body {font-family: Arial, sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; background:#f5f5f5;}
+    .box {background:#fff; padding:20px; border-radius:10px; width:300px; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    input, button {padding:8px; margin:8px 0; width:100%; font-size:14px;}
+    .error {color:red; font-size:13px; margin-top:-5px;}
+    #success {color:green; font-weight:bold; margin-top:10px;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Register</h2>
+    <input id="name" type="text" placeholder="Enter name">
+    <div id="nameError" class="error"></div>
+    <input id="email" type="text" placeholder="Enter email">
+    <div id="emailError" class="error"></div>
+    <button onclick="validate()">Submit</button>
+    <div id="success"></div>
+  </div>
+
+  <script>
+    function validate(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      let valid = true;
+
+      // clear old errors
+      document.getElementById('nameError').textContent = '';
+      document.getElementById('emailError').textContent = '';
+      document.getElementById('success').textContent = '';
+
+      // name check
+      if(name === ''){
+        document.getElementById('nameError').textContent = 'Name is required';
+        valid = false;
+      }
+
+      // email check
+      const emailPattern = /^[^ ]+@[^ ]+\\.[a-z]{2,3}$/;
+      if(email === ''){
+        document.getElementById('emailError').textContent = 'Email is required';
+        valid = false;
+      } else if(!emailPattern.test(email)){
+        document.getElementById('emailError').textContent = 'Invalid email format';
+        valid = false;
+      }
+
+      if(valid){
+        document.getElementById('success').textContent = 'Form submitted successfully ✅';
+      }
+    }
+  </script>
+</body>
+</html>
